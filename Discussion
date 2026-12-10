@@ -1,0 +1,16 @@
+4. Discussion
+Our model was able to identify customers who were more likely to accept the latest campaign offer. On the test set, it achieved an AUC of 0.904, close to the cross-validated AUC of 0.882, and correctly identified 79 of 
+the 100 customers who accepted. A customer was flagged if their predicted probability of accepting was at least about 0.15, the response rate in the training set. Of the 186 customers the model flagged, 42% accepted the 
+offer, compared with only 15% of the test set as a whole. This suggests that the model could help the company decide whom to contact first when its marketing budget is limited. However, 107 of the flagged customers still 
+declined, so the model is far from perfect. As we expected, LASSO kept all five indicators of past campaign acceptance, which suggests that how customers responded to earlier offers is useful for predicting how they will 
+respond to new ones. Somewhat surprisingly, income was not selected, possibly because spending and past responses already captured some of the same information.
+
+Our analysis has several limitations. First, we assumed that customers responded independently, but people in the same household may have responded in similar ways. Second, LASSO selects individual levels of categorical 
+variables, so the education levels kept in our model might change with a different sample, especially for groups with only a few customers. Third, spending was recorded over a two-year period, and Recency (the number of 
+days since a customer's last purchase) may also have been measured after the campaign. If these variables included purchases made after the offer, then the model used information the company would not have had when deciding 
+whom to contact. Because of this, the test performance we reported may be too optimistic.
+
+To address this, a future version of the model could calculate spending using only purchases made before the campaign started, and measure Recency as of the day the campaign began.
+
+A follow-up study could then apply this revised model to a later campaign and check whether the response rate among flagged customers is still higher than the overall response rate. This would tell us whether the model can 
+still find likely responders when the company launches a new offer.
